@@ -23,10 +23,12 @@ First are the cleaned data for analysis (excluding PNW Survey due to privacy agr
  8. all_pollen_clean_tax.csv and all_pollen_clean_raw.csv: The by project combined ASV tables for raw and taxonomically-clustered RBCL sequences
 
 These NumPy arrays will be loaded into the following notebooks for analysis
- 1. runTaxonomicClassifiedModels.ipynb and runRawModels.ipynb: these notebooks run hyperparameter grid search and run all models using those hyperparameters, outputting model comparison summary tables
- 2. visualizeTaxonomicClassifiedModels.ipynb and visualizeRawModels.ipynb: these notebooks create the main figures for the manuscript, including the sample-by-sample error comparison, real versus predicted scatterplot maps, and the feature importance bar graphs
+ 1. runTaxonomicClassifiedModels.ipynb and runRawModels.ipynb: these notebooks run hyperparameter grid search and run all models using those hyperparameters, outputting model comparison summary tables using a 80:20 train test split.
+ 2. visualizeTaxonomicClassifiedModels.ipynb and visualizeRawModels.ipynb: these notebooks create the main figures for the manuscript, including the sample-by-sample error comparison, real versus predicted scatterplot maps, and the feature importance bar graphs from the original analysis using the 80:20 train test split.
+ 3. tax_run_revised.ipynb and raw_run_revised.ipynb: these notebooks run the revised nested spatial cross validation model approach and produce diagnostic and results tables.
+ 4. tax_vis_revised.ipynb and raw_vis_revised.ipynb: these notebooks create the revised figures following the nested spatial cross validation model approach, including the real vs. predicted location scatterplots (both for the full project extent and the project by project panels) and the feature importance bar charts.
 
-Additionally, this repo includes the scripts to generate the supplementary figures for the manuscript. These are titled supplementaryRawModels.ipynb and supplementaryTaxonomicClassifiedModels.ipynb. Also, the radar chart figure was created using R in the script radar_chart.R . 
+Additionally, this repo includes the scripts to generate the supplementary figures for the manuscript. These are titled supplementaryRawModels.ipynb and supplementaryTaxonomicClassifiedModels.ipynb. Also, the radar chart figure was created using R in the script radar_chart.R and the metric heatmap comparison figure was created in R using the script heatmap_metric_compare.R .
 
 The src folder includes a script that houses any internal functions written for the project. 
 
